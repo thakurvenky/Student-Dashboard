@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #030712;
+  --color-brand-card: #0b0f19;
+  --color-brand-card-hover: #111827;
+  --color-brand-border: rgba(255, 255, 255, 0.06);
+  --color-brand-border-hover: var(--brand-border-hover);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-purple: var(--brand-purple);
+}
+
+:root {
+  --background: #030712;
+  --foreground: #f3f4f6;
+  --brand-blue: #3b82f6;
+  --brand-purple: #8b5cf6;
+  --brand-border-hover: rgba(59, 130, 246, 0.25);
+}
+
+.theme-blue {
+  --brand-blue: #3b82f6;
+  --brand-purple: #8b5cf6;
+  --brand-border-hover: rgba(59, 130, 246, 0.25);
+}
+
+.theme-purple {
+  --brand-blue: #a855f7;
+  --brand-purple: #ec4899;
+  --brand-border-hover: rgba(168, 85, 247, 0.25);
+}
+
+.theme-emerald {
+  --brand-blue: #10b981;
+  --brand-purple: #06b6d4;
+  --brand-border-hover: rgba(16, 185, 129, 0.25);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030712;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #374151;
+}
+
+/* Mesh Gradients */
+.bg-mesh-main {
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(59, 130, 246, 0.08) 0px, transparent 45%),
+    radial-gradient(at 90% 10%, rgba(139, 92, 246, 0.08) 0px, transparent 45%),
+    radial-gradient(at 50% 80%, rgba(236, 72, 153, 0.04) 0px, transparent 50%);
+}
+
+.bg-mesh-card {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.06) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.06) 0px, transparent 50%);
+}
+
+.bg-mesh-hero {
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.12) 0px, transparent 60%),
+    radial-gradient(at 100% 100%, rgba(139, 92, 246, 0.12) 0px, transparent 60%),
+    linear-gradient(to bottom right, rgba(15, 23, 42, 0.8), rgba(9, 13, 22, 0.9));
+}
+
+/* Glowing Border Effect */
+.card-glow-hover {
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+
+.card-glow-hover::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0) 0%, rgba(139, 92, 246, 0) 100%);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.card-glow-hover:hover::after {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.25) 0%, rgba(139, 92, 246, 0.25) 100%);
+  opacity: 1;
+}
+
+/* Glassmorphism Sidebar */
+.sidebar-glass {
+  background: rgba(11, 15, 25, 0.7);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.mobile-nav-glass {
+  background: rgba(11, 15, 25, 0.85);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Contribution Graph Styles */
+.cell-level-0 { background-color: #111827; }
+.cell-level-1 { background-color: #1e3a8a; }
+.cell-level-2 { background-color: #2563eb; }
+.cell-level-3 { background-color: #3b82f6; }
+.cell-level-4 { background-color: #60a5fa; }
